@@ -1,0 +1,30 @@
+name: Submit or Update Translation
+description: Submit a new language or update an existing Zenith translation file
+title: "[Translation]: <Language Name> (<locale>)"
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping translate Zenith! You can attach your `.json` or compiled `.txt` translation file below.
+  - type: input
+    id: locale
+    attributes:
+      label: Locale tag (BCP-47)
+      placeholder: e.g. ru, id, pt-BR, zh-CN
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Language name (native)
+      placeholder: e.g. Русский, Bahasa Indonesia
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Translation file & notes
+      description: Drag and drop your `.json` / `.txt` file here, and add any optional notes.
+    validations:
+      required: true

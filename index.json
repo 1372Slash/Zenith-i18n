@@ -1,0 +1,19 @@
+{
+    "schema":  1,
+    "baseCount":  367,
+    "languages":  [
+                      {
+                          "locale":  "ru",
+                          "name":  "Русский",
+                          "author":  "lidnessmu",
+                          "notes":  "",
+                          "version":  1,
+                          "translated":  367,
+                          "total":  367,
+                          "percent":  100,
+                          "sha256":  "b4e7155ed4d085d69b169af849a134f1c0d325aa4cf7829fc645a9894773bb04",
+                          "updatedAt":  "2026-12-11T11:44:22Z",
+                          "file":  "translations/ru.json"
+                      }
+                  ]
+}

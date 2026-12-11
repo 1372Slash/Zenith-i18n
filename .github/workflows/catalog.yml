@@ -1,0 +1,45 @@
+name: Validate & Build Translation Catalog
+
+on:
+  pull_request:
+    paths:
+      - "en.json"
+      - "translations/*.json"
+      - "scripts/build_catalog.py"
+  push:
+    branches: [main]
+    paths:
+      - "en.json"
+      - "translations/*.json"
+      - "scripts/build_catalog.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate translations
+        run: python scripts/build_catalog.py --check
+
+      - name: Build & commit index.json
+        if: github.event_name != 'pull_request'
+        run: |
+          python scripts/build_catalog.py
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet index.json; then
+            git add index.json
+            git commit -m "chore: update translation catalog index.json"
+            git push
+          fi
